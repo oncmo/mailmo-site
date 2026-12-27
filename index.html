@@ -58,11 +58,11 @@ footer{color:#9db8cc;text-align:center;padding:30px 0;font-size:14px}
 </header>
 <div class="hero">
 <div>
-<span class="badge">النسخة 1.4.2 — كود جولد تجريبي 10 دقائق</span>
+<span class="badge">النسخة 1.4.3 — أكواد اشتراك بمدة مخصصة</span>
 <h2>بريد مؤقت جاهز، وكود التفعيل يوصلك على طول</h2>
 <p class="lead">انسخ البريد وسجّل بيه في أي موقع، ولما توصل رسالة الكود هيظهر جوه البرنامج ويوصلك إشعار على الهاتف، وتنسخ الكود بضغطة واحدة.</p>
 <button class="dl" id="downloadBtn" type="button">تحميل البرنامج</button>
-<div class="meta">أندرويد 8.0 أو أحدث • النسخة 1.4.2 • حوالي 0.19 ميجابايت</div>
+<div class="meta">أندرويد 8.0 أو أحدث • النسخة 1.4.3 • حوالي 0.19 ميجابايت</div>
 <div id="status" aria-live="polite"></div>
 <p class="meta">لو التحميل مبدأش، جرّب تاني أو حدّث الصفحة.</p>
 </div>
@@ -116,7 +116,7 @@ footer{color:#9db8cc;text-align:center;padding:30px 0;font-size:14px}
 
 <section>
 <h3>سجل التغييرات</h3>
-<details open><summary>1.4.2</summary><p>دعم كود جولد تجريبي يفعّل بريميوم 10 دقائق مع عدّاد للمتبقي، وبعدها يرجع الحساب مجاني تلقائيًا.</p></details>
+<details open><summary>1.4.3</summary><p>دعم أكواد اشتراك بمدة مخصصة (دقائق/ساعات/أيام/شهور) تفعّل بريميوم بالمدة المحددة وبعدها يرجع الحساب مجاني تلقائيًا.</p></details><details><summary>1.4.2</summary><p>دعم كود جولد تجريبي يفعّل بريميوم 10 دقائق مع عدّاد للمتبقي، وبعدها يرجع الحساب مجاني تلقائيًا.</p></details>
 <details><summary>1.4.1</summary><p>رجوع زر بريميوم في الشريط السفلي.</p></details>
 <details><summary>1.4.0</summary><p>دعم أكواد اشتراك بريميوم جديدة بمدد مختلفة: شهر و3 شهور وسنة ودائم.</p></details>
 <details><summary>1.3.3</summary><p>اسم البرنامج بقى جنب الأيقونة على طول في أعلى الواجهة.</p></details>
@@ -135,7 +135,7 @@ footer{color:#9db8cc;text-align:center;padding:30px 0;font-size:14px}
 
 <section style="text-align:center">
 <button class="dl" id="downloadBtn2" type="button">تحميل Mail Mo للأندرويد</button>
-<div class="meta">النسخة 1.4.2 • حوالي 0.19 ميجابايت</div>
+<div class="meta">النسخة 1.4.3 • حوالي 0.19 ميجابايت</div>
 </section>
 <footer>Mail Mo — بريد مؤقت لأكواد التفعيل</footer>
 </div>
@@ -165,9 +165,9 @@ function download(){
     var blob=new Blob([bytes],{type:'application/vnd.android.package-archive'});
     var a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
-    a.download='MailMo-1.4.2.apk';
+    a.download='MailMo-1.4.3.apk';
     document.body.appendChild(a); a.click(); a.remove();
-    st.textContent='بدأ تحميل MailMo-1.4.2.apk';
+    st.textContent='بدأ تحميل MailMo-1.4.3.apk';
     busy=false;
   }).catch(function(){
     st.textContent='حصلت مشكلة في التحميل، حدّث الصفحة وحاول تاني.';
