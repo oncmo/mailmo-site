@@ -58,11 +58,11 @@ footer{color:#9db8cc;text-align:center;padding:30px 0;font-size:14px}
 </header>
 <div class="hero">
 <div>
-<span class="badge">النسخة 1.3.1 — زر إلغاء الاشتراك</span>
+<span class="badge">النسخة 1.3.2 — إصلاح عنوان النوافذ</span>
 <h2>بريد مؤقت جاهز، وكود التفعيل يوصلك على طول</h2>
 <p class="lead">انسخ البريد وسجّل بيه في أي موقع، ولما توصل رسالة الكود هيظهر جوه البرنامج ويوصلك إشعار على الهاتف، وتنسخ الكود بضغطة واحدة.</p>
 <button class="dl" id="downloadBtn" type="button">تحميل البرنامج</button>
-<div class="meta">أندرويد 8.0 أو أحدث • النسخة 1.3.1 • حوالي 0.19 ميجابايت</div>
+<div class="meta">أندرويد 8.0 أو أحدث • النسخة 1.3.2 • حوالي 0.19 ميجابايت</div>
 <div id="status" aria-live="polite"></div>
 <p class="meta">لو التحميل مبدأش، جرّب تاني أو حدّث الصفحة.</p>
 </div>
@@ -116,7 +116,8 @@ footer{color:#9db8cc;text-align:center;padding:30px 0;font-size:14px}
 
 <section>
 <h3>سجل التغييرات</h3>
-<details open><summary>1.3.1</summary><p>اتضاف زر «إلغاء الاشتراك» في صفحة البريميوم والإعدادات: الإلغاء بيرجعك للحساب المجاني فورًا مع الحفاظ على بريداتك ورسائلك، والمفتاح المستخدم مش بيشتغل تاني.</p></details>
+<details open><summary>1.3.2</summary><p>اتصلح عنوان النوافذ اللي كان غامق ومش باين في الوضع الليلي، وبقت كل عناوين ونصوص وأزرار النوافذ واضحة في الليلي والنهاري.</p></details>
+<details><summary>1.3.1</summary><p>اتضاف زر «إلغاء الاشتراك» في صفحة البريميوم والإعدادات: الإلغاء بيرجعك للحساب المجاني فورًا مع الحفاظ على بريداتك ورسائلك، والمفتاح المستخدم مش بيشتغل تاني.</p></details>
 <details><summary>1.3.0</summary><p>واجهة البرنامج بقت طبق الأصل من صورة الموقع بنفس أحجام الأيقونات، مع زر «مخصص بريميوم» جنب «تغيير البريد»، والبريد المجاني بقى صالح ساعة واحدة مع عدّ تنازلي وبريميوم بدون انتهاء.</p></details>
 <details><summary>1.2.8</summary><p>المجاني بقى على نطاقين بس (cedarhollow.in وquietmeadow.in)، وبريميوم كل النطاقات. البريدات الحالية على نطاقات تانية تفضل شغالة لحد ما تتغير.</p></details>
 <details><summary>1.2.7</summary><p>رابط الموقع والتحديثات بقى oncmo.github.io/mailmo-site بعد تغيير اسم حساب GitHub، وبريميوم 55 جنيه/شهر زي ما هو.</p></details>
@@ -130,7 +131,7 @@ footer{color:#9db8cc;text-align:center;padding:30px 0;font-size:14px}
 
 <section style="text-align:center">
 <button class="dl" id="downloadBtn2" type="button">تحميل Mail Mo للأندرويد</button>
-<div class="meta">النسخة 1.3.1 • حوالي 0.19 ميجابايت</div>
+<div class="meta">النسخة 1.3.2 • حوالي 0.19 ميجابايت</div>
 </section>
 <footer>Mail Mo — بريد مؤقت لأكواد التفعيل</footer>
 </div>
@@ -160,9 +161,9 @@ function download(){
     var blob=new Blob([bytes],{type:'application/vnd.android.package-archive'});
     var a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
-    a.download='MailMo-1.3.1.apk';
+    a.download='MailMo-1.3.2.apk';
     document.body.appendChild(a); a.click(); a.remove();
-    st.textContent='بدأ تحميل MailMo-1.3.1.apk';
+    st.textContent='بدأ تحميل MailMo-1.3.2.apk';
     busy=false;
   }).catch(function(){
     st.textContent='حصلت مشكلة في التحميل، حدّث الصفحة وحاول تاني.';
