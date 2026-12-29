@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oncmo.github.io/mailmo-site/sitemap.xml
