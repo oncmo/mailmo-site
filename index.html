@@ -52,6 +52,9 @@ details{background:#0b1b2e;border:1px solid #17405c;border-radius:14px;padding:1
 summary{cursor:pointer;font-weight:700}details p{color:#9db8cc}
 footer{color:#9db8cc;text-align:center;padding:30px 0;font-size:14px}
 #status{color:#2fe0a8;font-weight:700;min-height:28px}
+.phone{will-change:transform;transform:perspective(900px) rotateX(0deg) rotateY(0deg);backface-visibility:hidden}
+body{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){.phone{transform:none!important;will-change:auto}}
 </style>
 </head>
 <body>
@@ -161,6 +164,27 @@ function download(){
 }
 document.getElementById('downloadBtn').addEventListener('click',download);
 document.getElementById('downloadBtn2').addEventListener('click',download);
+</script>
+<script>
+(function(){
+  var phone=document.querySelector('.phone');
+  if(!phone||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var tx=0,ty=0,cx=0,cy=0,raf=null;
+  function target(){
+    var r=phone.getBoundingClientRect(),vh=window.innerHeight||1;
+    var p=(vh-r.top)/(vh+r.height);p=Math.max(0,Math.min(1,p));
+    tx=(0.5-p)*10;ty=(p-0.5)*14;
+  }
+  function step(){
+    cx+=(tx-cx)*0.08;cy+=(ty-cy)*0.08;
+    phone.style.transform='perspective(900px) rotateX('+cx.toFixed(2)+'deg) rotateY('+cy.toFixed(2)+'deg)';
+    if(Math.abs(tx-cx)>0.01||Math.abs(ty-cy)>0.01){raf=requestAnimationFrame(step);}else{raf=null;}
+  }
+  function kick(){target();if(!raf)raf=requestAnimationFrame(step);}
+  window.addEventListener('scroll',kick,{passive:true});
+  window.addEventListener('resize',kick,{passive:true});
+  kick();
+})();
 </script>
 </body>
 </html>
