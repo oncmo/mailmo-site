@@ -173,7 +173,7 @@ document.getElementById('downloadBtn2').addEventListener('click',download);
   function target(){
     var r=phone.getBoundingClientRect(),vh=window.innerHeight||1;
     var p=(vh-r.top)/(vh+r.height);p=Math.max(0,Math.min(1,p));
-    tx=(0.5-p)*10;ty=(p-0.5)*14;
+    tx=(0.5-p)*20;ty=(p-0.5)*28;
   }
   function step(){
     cx+=(tx-cx)*0.08;cy+=(ty-cy)*0.08;
