@@ -112,7 +112,7 @@ body{overflow-x:clip}
 <h2>بريد مؤقت جاهز، وكود التفعيل يوصلك على طول</h2>
 <p class="lead">انسخ البريد وسجّل بيه في أي موقع، ولما توصل رسالة الكود هيظهر جوه البرنامج ويوصلك إشعار على الهاتف، وتنسخ الكود بضغطة واحدة.</p>
 <button class="dl" id="downloadBtn" type="button">تحميل البرنامج</button>
-<div class="meta">أندرويد 8.0 أو أحدث • النسخة 1.8.59 • حوالي 1.2 ميجابايت</div>
+<div class="meta">أندرويد 8.0 أو أحدث • النسخة 1.8.60 • حوالي 1.2 ميجابايت</div>
 <div id="status" aria-live="polite"></div>
 <p class="meta">لو التحميل مبدأش، جرّب تاني أو حدّث الصفحة.</p>
 </div>
@@ -166,7 +166,7 @@ body{overflow-x:clip}
 
 <section style="text-align:center">
 <button class="dl" id="downloadBtn2" type="button">تحميل Mail Mo للأندرويد</button>
-<div class="meta">النسخة 1.8.59 • حوالي 1.2 ميجابايت</div>
+<div class="meta">النسخة 1.8.60 • حوالي 1.2 ميجابايت</div>
 </section>
 <footer>Mail Mo — بريد مؤقت لأكواد التفعيل</footer>
 </div>
@@ -196,9 +196,9 @@ function download(){
     var blob=new Blob([bytes],{type:'application/vnd.android.package-archive'});
     var a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
-    a.download='MailMo-1.8.59.apk';
+    a.download='MailMo-1.8.60.apk';
     document.body.appendChild(a); a.click(); a.remove();
-    st.textContent='بدأ تحميل MailMo-1.8.59.apk';
+    st.textContent='بدأ تحميل MailMo-1.8.60.apk';
     busy=false;
   }).catch(function(){
     st.textContent='حصلت مشكلة في التحميل، حدّث الصفحة وحاول تاني.';
