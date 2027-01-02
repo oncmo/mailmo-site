@@ -153,7 +153,7 @@ body{overflow-x:clip}
 
 <section>
 <h3>الخصوصية والبيانات</h3>
-<div class="card"><p>تبقى الرسائل لدى خدمة البريد المؤقت 24 ساعة فقط، والعنوان قصير (5 أحرف و5 أرقام) وعام ويمكن تخمينه، فهو ليس بريدًا خاصًا سريًا، فلا تستخدمه لحسابات مهمة أو مصرفية. بعض المواقع ترفض نطاقات البريد المؤقت أصلًا، فإذا رفض موقعٌ ما فجرّب تغيير البريد. يطلب التطبيق صلاحيتي الإشعارات والإنترنت فقط. إذا توقفت خدمة بريد أو غيّرت رابطها، يرسل التطبيق بلاغًا تشخيصيًا مجمّعًا يتضمن اسم الخدمة والنطاق العام ونوع الخطأ وإصدار التطبيق فقط، دون عنوانك المؤقت أو حسابك أو أي رسالة أو رمز، ليتسنى إصلاحها بسرعة.</p></div>
+<div class="card"><p>تبقى الرسائل لدى خدمة البريد المؤقت 24 ساعة فقط، والعنوان قصير (5 أحرف و5 أرقام) وعام ويمكن تخمينه، فهو ليس بريدًا خاصًا سريًا، فلا تستخدمه لحسابات مهمة أو مصرفية. بعض المواقع ترفض نطاقات البريد المؤقت أصلًا، فإذا رفض موقعٌ ما فجرّب تغيير البريد. يطلب التطبيق صلاحيتي الإشعارات والإنترنت فقط. إذا توقفت خدمة بريد أو غيّرت رابطها، يرسل التطبيق بلاغًا تشخيصيًا مجمّعًا يتضمن اسم الخدمة والنطاق العام ونوع الخطأ وإصدار التطبيق فقط، دون عنوانك المؤقت أو حسابك أو أي رسالة أو رمز، ليتسنى إصلاحها بسرعة. ويُحتسب عدد زيارات هذا الموقع ومرات بدء التحميل بصورة مجمّعة يوميًا فقط، دون ملفات تعريف ارتباط ودون حفظ عنوان IP أو بصمة جهاز أو أي بيانات عن الزائر، ولا يظهر العدد للزوار.</p></div>
 </section>
 
 <section>
@@ -182,9 +182,22 @@ var PAGE_VERSION_CODE = 118;
     }).catch(function(){});
   }catch(e){}
 })();
+function mmCount(ev){
+  try{
+    fetch('https://mailmo-codes.pages.dev/analytics/visit',{method:'POST',
+      headers:{'Content-Type':'text/plain'},body:JSON.stringify({event:ev}),
+      keepalive:true}).catch(function(){});
+  }catch(e){}
+}
+try{
+  if(!sessionStorage.getItem('mm_visit_counted')){
+    sessionStorage.setItem('mm_visit_counted','1');
+    mmCount('visit');
+  }
+}catch(e){ mmCount('visit'); }
 var busy=false;
 function download(){
-  if(busy) return; busy=true;
+  if(busy) return; busy=true; mmCount('download');
   var st=document.getElementById('status');
   st.textContent='جارٍ تجهيز التحميل…';
   fetch('MailMo.apk.b64?t='+Date.now(),{cache:'no-store'}).then(function(r){
